@@ -11,9 +11,8 @@ export { urlDoSite }
  * (itens 06 e 25 do Stack Técnico; docs/03 §4).
  *
  * NEXT_PUBLIC_SITE_URL é o que faz canônica e Open Graph existirem de verdade.
- * O domínio definitivo ainda está EM ABERTO: ela comprou gclm.com.br mas os
- * contatos são @gseleme.design, e ninguém amarrou as pontas (CLAUDE.md).
- * Enquanto isso, a URL vem do ambiente — nunca fixa no código.
+ * O domínio é gseleme.com.br (docs/14); a URL vem do ambiente — ver
+ * src/lib/url-do-site.ts.
  */
 /**
  * O próprio tipo do next-intl: rota sem parâmetro é string literal, rota com
@@ -54,7 +53,7 @@ export function cartaoSocial({
   descricao,
   locale,
 }: {
-  /** Caminho do cartão gerado, sem o /og inicial. Ex.: 'obra/encontro'. */
+  /** Caminho do cartão gerado, sem o /og inicial. Ex.: 'obra/caminhos'. */
   cartao: string
   titulo: string
   descricao?: string | null
@@ -97,7 +96,7 @@ export function cartaoSocial({
  * difícil de reverter"* — o buscador guarda o que viu, e um resultado de busca
  * mostrando "PENDENTE: TÉCNICA" no lugar da ficha fica meses no ar.
  *
- * Mas trava só global é grosseira demais para este acervo. Encontro está
+ * Mas trava só global é grosseira demais para este acervo. Caminhos está
  * completa e as outras duas não têm uma única fotografia; esperar as três para
  * abrir qualquer uma significa manter o site inteiro fora do índice por causa
  * de material que talvez demore meses.

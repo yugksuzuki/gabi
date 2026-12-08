@@ -16,9 +16,10 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
  *   `base-uri` e `object-src` fecham injeção de <base> e de plugin. Nada de
  *   `script-src` aqui: o Next injeta script inline, e uma CSP de script mal
  *   calibrada quebra a hidratação sem aviso. Fica para quando houver nonce.
- * - HSTS sem `preload` e sem `includeSubDomains`: o domínio definitivo ainda
- *   está em aberto (CLAUDE.md). Preload é compromisso que não se desfaz em
- *   semanas, e não se assume isso pelo domínio de outra pessoa.
+ * - HSTS sem `preload` e sem `includeSubDomains`: o domínio é gseleme.com.br
+ *   desde 25/11/2026 (docs/14), mas ainda nem entrou no ar. Preload é
+ *   compromisso que não se desfaz em semanas, e não se assume isso pelo
+ *   domínio de outra pessoa antes de ele estar estável.
  * - Permissions-Policy: câmera, microfone e localização desligados. O site não
  *   pede nenhum dos três, e assim nenhum script de terceiro pode pedir.
  */
@@ -57,6 +58,15 @@ const nextConfig: NextConfig = {
   // `robotsDaPagina()`, que mantém fora do índice a obra que ainda tem
   // [PENDENTE]. `/wireframe/` é noindex nos dois estados: são as pranchas do
   // desenho, não o site.
+  // A obra Encontro passou a se chamar Caminhos em 25/11/2026 (docs/14). O
+  // link antigo já circulou — no WhatsApp dela e no Lighthouse —, então ele
+  // leva para o novo em vez de cair no 404.
+  async redirects() {
+    return [
+      { source: '/pt/obras/encontro', destination: '/pt/obras/caminhos', permanent: true },
+      { source: '/en/works/encontro', destination: '/en/works/caminhos', permanent: true },
+    ]
+  },
   async headers() {
     const aberto = process.env.ABRIR_INDEXACAO === '1'
     const fechar = { key: 'X-Robots-Tag', value: 'noindex, nofollow' }
