@@ -52,7 +52,7 @@ const casos = [
   // inválido no ambiente é estado normal, e não pode custar a chamada para ação.
   [
     'número curto usa o confirmado',
-    () => com('55449992', () => linkDeConsulta('Caminhos', 'pt').numero),
+    () => com('55479880', () => linkDeConsulta('Caminhos', 'pt').numero),
     contato.whatsapp,
   ],
   [
@@ -61,14 +61,14 @@ const casos = [
     contato.whatsapp,
   ],
   // O caminho do mailto: existe para o dia em que não houver número nenhum.
-  ['normalizar: curto demais', () => normalizarNumero('55449992'), null],
+  ['normalizar: curto demais', () => normalizarNumero('55479880'), null],
   ['normalizar: lixo', () => normalizarNumero('não é telefone'), null],
   ['normalizar: vazio', () => normalizarNumero(''), null],
   ['normalizar: ausente', () => normalizarNumero(undefined), null],
-  ['normalizar: válido', () => normalizarNumero('+55 44 99992-9186'), '5544999929186'],
+  ['normalizar: válido', () => normalizarNumero('+55 47 98808-5405'), '5547988085405'],
   [
     'máscara com + e hífen',
-    () => com('+55 (44) 99992-9186', () => linkDeConsulta('Caminhos', 'pt').numero),
+    () => com('+55 (47) 98808-5405', () => linkDeConsulta('Caminhos', 'pt').numero),
     contato.whatsapp,
   ],
   [

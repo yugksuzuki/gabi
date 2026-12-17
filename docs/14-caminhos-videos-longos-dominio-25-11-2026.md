@@ -124,3 +124,16 @@ leva o DNS inteiro para a Vercel e derruba e-mail que algum dia for criado nesse
 ## Verificado
 
 `pnpm verificar` passa. `pnpm testar` **54/54** contra o build de produção, axe-core sem violação AA. No build: as três páginas de obra servem `video-longo.*`, a home segue com o corte curto, e `/en/works/encontro` responde 308 para `/en/works/caminhos`.
+
+---
+
+## Revisão de 11–16/12/2026 (WhatsApp da Gabriela)
+
+Aplicado: nota "Em exposição na Galeria Caos" removida das três obras (ela pediu em 11/12 e repetiu em
+16/12, depois do anúncio público da galeria); WhatsApp novo `(47) 98808-5405` (`5547988085405`);
+bio PT "No segundo" → "Ali"; bio em inglês enviada por ela em `content/sobre.en.mdx`; EN "About" →
+"The artist" e "See the works" → "See the art works"; home PT "Ver as obras" → "Conhecer as obras";
+Desabrochar com a medida `159x58` (159 = altura, **a confirmar com ela**); título e dados de Contato
+mais próximos. Pendente: fotos novas dos três álbuns do Google Fotos (links no WhatsApp de 12/12) e a
+qualidade da foto de Desabrochar; tutorial de edição das peças; áudios de 08/12, 09/12 e 16/12 não
+foram transcritos.

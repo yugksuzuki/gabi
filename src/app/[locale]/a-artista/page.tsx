@@ -28,7 +28,7 @@ export default async function Sobre({ params }: Props) {
   const t = await getTranslations('sobre')
   const tp = await getTranslations('pendente')
   const tm = await getTranslations('marca')
-  const { corpo, revisaoEn } = lerSobre()
+  const { corpo, revisaoEn } = lerSobre(locale)
   // Retrato P&B da sessão profissional — a mesma foto que ELA escolheu para a
   // própria folha. Até 26/08/2026 esta página servia um recorte de 690px tirado
   // da folha de Canva; agora é o original.

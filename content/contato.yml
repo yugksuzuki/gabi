@@ -4,15 +4,10 @@ instagram: gseleme.design
 instagram_url: https://instagram.com/gseleme.design
 
 whatsapp:
-  # CONFIRMADO por Guilherme em 25/08/2026, abrindo wa.me no celular:
-  # https://wa.me/5544999929186 abre a conversa da Gabriela.
-  #
-  # A hipótese registrada aqui desde 20/08 estava certa. O número informado
-  # ("+55 44 9992-9186") tinha 8 dígitos porque foi anotado antes da migração
-  # que prefixou o 9 em todo celular brasileiro:
-  #   9992-9186  ->  9 9992-9186  ->  escrito hoje como 99992-9186
-  numero: "5544999929186"
-  exibicao: "+55 44 99992-9186"
+  # NÚMERO NOVO, enviado por Gabriela em 11/12/2026: (47) 98808-5405.
+  # Substitui o antigo (DDD 44). Testar abrindo wa.me/5547988085405 no celular.
+  numero: "5547988085405"
+  exibicao: "+55 47 98808-5405"
   confirmado: true
 
   # Nota de contexto, não de bloqueio: DDD 44 é Maringá/PR, e o material do projeto

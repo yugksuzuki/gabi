@@ -11,8 +11,10 @@ import matter from 'gray-matter'
  * Também vale a regra 1 do CLAUDE.md aqui: o site não a chama de artista na
  * primeira pessoa. Esta página é "Quem sou eu", não "A artista".
  */
-export function lerSobre() {
-  const caminho = join(process.cwd(), 'content', 'sobre.mdx')
+export function lerSobre(locale: 'pt' | 'en' = 'pt') {
+  // Inglês: texto enviado por ela em 11/12/2026, em content/sobre.en.mdx.
+  const arquivo = locale === 'en' ? 'sobre.en.mdx' : 'sobre.mdx'
+  const caminho = join(process.cwd(), 'content', arquivo)
   const { data, content } = matter(readFileSync(caminho, 'utf8'))
 
   return {

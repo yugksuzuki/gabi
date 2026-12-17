@@ -21,9 +21,9 @@ const contato = {
   instagram: 'gseleme.design',
   instagramUrl: 'https://instagram.com/gseleme.design',
   /** E.164 sem o `+`, como o wa.me exige. */
-  whatsapp: '5544999929186',
+  whatsapp: '5547988085405',
   /** Como se escreve para uma pessoa ler. */
-  whatsappExibicao: '+55 44 99992-9186',
+  whatsappExibicao: '+55 47 98808-5405',
 } as const
 
 export default contato

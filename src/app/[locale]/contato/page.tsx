@@ -89,11 +89,11 @@ export default async function Contato({ params }: Props) {
             {t('titulo')}
           </h1>
 
-          <dl className="border-line col-span-12 mx-[var(--margem-lateral)] mt-12 max-w-[46ch] border-t md:col-span-6 md:row-start-3 md:mx-0 md:mt-16">
+          <dl className="border-line col-span-12 mx-[var(--margem-lateral)] mt-6 max-w-[46ch] border-t md:col-span-6 md:row-start-3 md:mx-0 md:mt-8">
             {linhas.map((linha) => (
               <div
                 key={linha.rotulo}
-                className="border-line grid grid-cols-[6.5rem_1fr] gap-x-4 border-b py-4 md:grid-cols-[9rem_1fr]"
+                className="border-line grid grid-cols-[4.75rem_1fr] gap-x-3 border-b py-4 md:grid-cols-[6.5rem_1fr]"
               >
                 <dt className="legenda pt-1">{linha.rotulo}</dt>
                 {/* O e-mail é uma palavra só, comprida: no celular ele quebra
