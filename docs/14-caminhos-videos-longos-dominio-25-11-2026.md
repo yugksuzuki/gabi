@@ -137,3 +137,13 @@ Desabrochar com a medida `159x58` (159 = altura, **a confirmar com ela**); títu
 mais próximos. Pendente: fotos novas dos três álbuns do Google Fotos (links no WhatsApp de 12/12) e a
 qualidade da foto de Desabrochar; tutorial de edição das peças; áudios de 08/12, 09/12 e 16/12 não
 foram transcritos.
+
+### Fotos novas dos álbuns (17/12/2026)
+
+Os três álbuns do Google Fotos (links de 12/12) trouxeram 12 fotos novas: Caminhos +5, Instante +5, Desabrochar +2.
+Ficaram de fora, a pedido dela: o PDF com texto de cada álbum (redundante) e as capturas de vídeo
+(ícone de play). A página da obra deixou de ter "uma foto + vídeo" (docs/08) e passou a ter o trilho
+lateral com **foto principal → vídeo → demais fotos**, e o zoom abre a foto clicada (`MidiaObra`
+recebe `fotos[]`). Só a primeira tem prioridade de carga; as outras são lazy. Os `alt` das novas foram
+escritos de observação — **revisar com ela**. Desabrochar segue com a principal de 941px; ela vai
+refotografar. Originais em `ativos/album-<obra>-NN.jpg`; derivados via `pnpm imagens`.

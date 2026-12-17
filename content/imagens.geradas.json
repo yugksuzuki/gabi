@@ -55,6 +55,90 @@
     "origem": "IMG_7032.JPG",
     "nota": "lã de ovelha em parede branca, franja descendo — a principal"
   },
+  "/obras/instante/angulo-1.jpg": {
+    "largura": 1800,
+    "altura": 3200,
+    "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQBACdASoUACQAPzmCt1QvKD0jMBqqq6AnCWMAxCQSBTgzuSDqzH5mXM1c0nO/oADhDTk47nqbdrBzzkZd07dPiUyUIOn7YxI/DI8MARHVL4G7qTjWD2C0lwdAUAAA",
+    "origem": "album-instante-08.jpg",
+    "nota": "três quartos em parede branca, quina à vista"
+  },
+  "/obras/instante/angulo-2.jpg": {
+    "largura": 1800,
+    "altura": 3200,
+    "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADwBQCdASoUACQAPzF2uVOupqYitVgMAdAmCWMAw6wUOxWveDcaBXty2eeuPRXhK57SHW4SAvmbMAD8XVQV6lN3ii4AMuFuDDnI0FQGbxG4qoIol477L6kjnLAG6IlqB4YF5h2Q0nJgO4eiHsUv3ddNc4nra/zzS+aAAA==",
+    "origem": "album-instante-09.jpg",
+    "nota": "três quartos pelo outro lado, parede branca"
+  },
+  "/obras/instante/atelie.jpg": {
+    "largura": 1800,
+    "altura": 2400,
+    "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBACdASoUABsAPzmSwFmvKaajqAgB4CcJQAACvsw8Npt3FSNWJ6GEgAD+w/xuJpgU/9oF8bM6qSK7WU5fS7TRi4KBqPsCyInOQz9B5S4+9XX4HlcH89ofBFEUsiHIVlZwqMPPQQuloim+kQboVkg4g4OJJEwAAAA=",
+    "origem": "album-instante-01.jpg",
+    "nota": "no ateliê, luz de cima, sombra marcada embaixo"
+  },
+  "/obras/instante/led-1.jpg": {
+    "largura": 1800,
+    "altura": 2400,
+    "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAACQBACdASoUABsAPzmUwVmvKicjqAgB4CcJZACdAAvxQXOo0jzFqRvi9s+CPggA/YqLnwLSxrt0Wx5wJTYzMcMJsY8go10l8xaCKS5AxQ5r5+puSYQR2TPhLCYGTe8ntAqEUhSVETE4KWkEh6RjholxsgFNqRV6ZJNjED4MrNzt0mmo6Hf6bAXXm6NAAA==",
+    "origem": "album-instante-02.jpg",
+    "nota": "sobre móvel de madeira com fita de LED ao lado"
+  },
+  "/obras/instante/led-2.jpg": {
+    "largura": 1800,
+    "altura": 1634,
+    "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAACQBACdASoUABIAPzmUwFmvKaajqAgB4CcJYwC7M47BM2TS7nYm2RuwiWBe7IAA/rn5XZu/3/pwq0KjFkU4mCC68TROm6nOkXVGalaS2WOXdFEY4thMxeshD5JNzoiomiTkBs2L7TDxfDpx8DPXcnSPyGGkGpgAAAA=",
+    "origem": "album-instante-03.jpg",
+    "nota": "detalhe da lã contra a fita de LED"
+  },
+  "/obras/desabrochar/angulo-1.jpg": {
+    "largura": 1800,
+    "altura": 2400,
+    "lqip": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAQAwCdASoUABsAPy2EuFO/qSWisAwD8CWJaQAAxxbmcEAAS84zSgvBR4jMA9aNKnOZqdtbYHilp5JwHo8OrSv0huAAAA==",
+    "origem": "album-desabrochar-02.jpg",
+    "nota": "ramo inteiro em parede cinza"
+  },
+  "/obras/desabrochar/detalhe.jpg": {
+    "largura": 1800,
+    "altura": 1350,
+    "lqip": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAABQAwCdASoUAA8APzmGu1QvKSYjMAgB4CcJaQABFQtQGbU6AAD3HqRMJrzWgJjJxu+oL0DDaAAAAA==",
+    "origem": "album-desabrochar-01.jpg",
+    "nota": "detalhe das pétalas de tela e suas sombras"
+  },
+  "/obras/caminhos/angulo-4.jpg": {
+    "largura": 1800,
+    "altura": 3200,
+    "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAwBQCdASoUACQAPzmYw1uvKickJWgB4CcJZQDFyECFrmDSPb7py7Y0/oou0kah9qD8kAD+cI26hQ1+AvCOlGfHp63MmBEnT+9BJJN6RjUXjMyy8cLV41HKiG42hSguW8T3Cj65vyAwbgHbvu3nYfUZOFsSIptUqUqxLMRAAAA=",
+    "origem": "album-caminhos-04.jpg",
+    "nota": "parede branca, piso à vista, luz de janela"
+  },
+  "/obras/caminhos/angulo-5.jpg": {
+    "largura": 1800,
+    "altura": 2396,
+    "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAABwBACdASoUABsAPzmMulYvKSWjsBgIAeAnCWcAzYQpfYX5yki2euDUAau7gADqxcVmofs6p5WLNbprTQTJUHPAhAQ7+AHPScLHTzg4Enl6ubFSPcUXqAAA",
+    "origem": "album-caminhos-07.jpg",
+    "nota": "parede neutra, luz suave"
+  },
+  "/obras/caminhos/angulo-6.jpg": {
+    "largura": 1800,
+    "altura": 2400,
+    "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACQBACdASoUABsAPzmGuVOvKSWisAgB4CcJZwAAKwWLXOrAbz4isDBbmO3gMiAA6Seux6oStciFBLGKPx5KpulaejTX7dTGFpK0OYwPOtjmjcgXkp03p8k9w41AAA==",
+    "origem": "album-caminhos-08.jpg",
+    "nota": "parede neutra, mais perto, luz suave"
+  },
+  "/obras/caminhos/angulo-7.jpg": {
+    "largura": 1800,
+    "altura": 2400,
+    "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAQBQCdASoUABsAPzmKuFQvKaUjMAgB4CcJZQC8pBZ4Jj6fbgcp7pk11OsvnRu/fxwAAP4UcpuhzRC8Fs/z3QW+rqh3EzuCbsBRHjxZ3YlNTV87a/+9kRPZrs8EPtuKBO/+HGIBHiPCwdrNFgA=",
+    "origem": "album-caminhos-03.jpg",
+    "nota": "luz direta de janela com sombra marcada"
+  },
+  "/obras/caminhos/angulo-8.jpg": {
+    "largura": 1800,
+    "altura": 3200,
+    "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAADQBQCdASoUACQAPzWGuFOvKSWiqq354CaJZwDDcBZgP34h92KFnh5HJPuptEXCZ9mI8RVymkaUAP0b9s0VgGH6VcNiUCTe51kzXMyeefSVW4ADjxxJCUUrGkTJfaiaE1wiPH8TA0oHk+Q7GUX67dQNElAEYbQqp/SUS1uisJjY9L1gGN6vxOMSNNvaCzDd5wt7aK1Ae/sAAA==",
+    "origem": "album-caminhos-05.jpg",
+    "nota": "recorte mais próximo, luz direta"
+  },
   "/atelie/maos.jpg": {
     "largura": 1800,
     "altura": 1013,

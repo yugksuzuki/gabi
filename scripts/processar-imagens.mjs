@@ -105,6 +105,68 @@ const TRABALHOS = [
     nota: 'lã de ovelha em parede branca, franja descendo — a principal',
   },
 
+  // ---- Fotos novas dos álbuns do Google Fotos (pedido dela em 11/12/2026) ----
+  {
+    origem: 'album-instante-08.jpg',
+    destino: '/obras/instante/angulo-1.jpg',
+    nota: 'três quartos em parede branca, quina à vista',
+  },
+  {
+    origem: 'album-instante-09.jpg',
+    destino: '/obras/instante/angulo-2.jpg',
+    nota: 'três quartos pelo outro lado, parede branca',
+  },
+  {
+    origem: 'album-instante-01.jpg',
+    destino: '/obras/instante/atelie.jpg',
+    nota: 'no ateliê, luz de cima, sombra marcada embaixo',
+  },
+  {
+    origem: 'album-instante-02.jpg',
+    destino: '/obras/instante/led-1.jpg',
+    nota: 'sobre móvel de madeira com fita de LED ao lado',
+  },
+  {
+    origem: 'album-instante-03.jpg',
+    destino: '/obras/instante/led-2.jpg',
+    nota: 'detalhe da lã contra a fita de LED',
+  },
+  {
+    origem: 'album-desabrochar-02.jpg',
+    destino: '/obras/desabrochar/angulo-1.jpg',
+    nota: 'ramo inteiro em parede cinza',
+  },
+  {
+    origem: 'album-desabrochar-01.jpg',
+    destino: '/obras/desabrochar/detalhe.jpg',
+    nota: 'detalhe das pétalas de tela e suas sombras',
+  },
+  {
+    origem: 'album-caminhos-04.jpg',
+    destino: '/obras/caminhos/angulo-4.jpg',
+    nota: 'parede branca, piso à vista, luz de janela',
+  },
+  {
+    origem: 'album-caminhos-07.jpg',
+    destino: '/obras/caminhos/angulo-5.jpg',
+    nota: 'parede neutra, luz suave',
+  },
+  {
+    origem: 'album-caminhos-08.jpg',
+    destino: '/obras/caminhos/angulo-6.jpg',
+    nota: 'parede neutra, mais perto, luz suave',
+  },
+  {
+    origem: 'album-caminhos-03.jpg',
+    destino: '/obras/caminhos/angulo-7.jpg',
+    nota: 'luz direta de janela com sombra marcada',
+  },
+  {
+    origem: 'album-caminhos-05.jpg',
+    destino: '/obras/caminhos/angulo-8.jpg',
+    nota: 'recorte mais próximo, luz direta',
+  },
+
   // ---- Ateliê: o segundo registro ----------------------------------------
   // As TRÊS únicas realmente em preto e branco do conjunto de 12 (medido:
   // saturação 0,0; as outras nove ficam entre 9 e 52). docs/06 §3 argumenta

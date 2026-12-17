@@ -94,20 +94,20 @@ export default async function PaginaObra({ params }: Props) {
   const obras = lerObras()
   const proxima = obras[(obras.findIndex((o) => o.slug === obra.slug) + 1) % obras.length]
 
-  const principal = obra.imagens.find((im) => im.papel === 'principal')
-  const altPrincipal = localizar(principal?.alt, locale)
   // A mídia só entra com a foto COMPLETA: arquivo processado e alt aprovado.
   // Faltando qualquer um, a moldura assume — mesma regra do ImagemObra.
-  const foto =
-    principal?.largura && principal.altura && principal.lqip && altPrincipal
-      ? {
-          src: principal.src,
-          alt: altPrincipal,
-          largura: principal.largura,
-          altura: principal.altura,
-          lqip: principal.lqip,
-        }
-      : null
+  // Todas as fotos da ficha, na ordem do MDX, com a principal na frente (pedido
+  // dela em 11/12/2026: "todas as fotos das obras"). Foto sem arquivo processado
+  // ou sem alt é ignorada — mesma regra de antes, agora por foto.
+  const fotos = [
+    ...obra.imagens.filter((im) => im.papel === 'principal'),
+    ...obra.imagens.filter((im) => im.papel !== 'principal'),
+  ].flatMap((im) => {
+    const alt = localizar(im.alt, locale)
+    return im.largura && im.altura && im.lqip && alt && !im.src.endsWith('escala.jpg')
+      ? [{ src: im.src, alt, largura: im.largura, altura: im.altura, lqip: im.lqip }]
+      : []
+  })
   // Na página da obra toca a versão longa, quando existe; o corte curto é o
   // da home (docs/14).
   const longo = obra.video?.longo
@@ -138,9 +138,9 @@ export default async function PaginaObra({ params }: Props) {
         </header>
 
         <div className="col-span-12 lg:sticky lg:top-10 lg:col-span-6 lg:col-start-7 lg:row-span-3 lg:row-start-1 lg:self-start">
-          {foto ? (
+          {fotos.length > 0 ? (
             <MidiaObra
-              foto={foto}
+              fotos={fotos}
               video={video}
               rotulos={{
                 midia: t('midia'),

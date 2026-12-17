@@ -48,11 +48,12 @@ function useMenosMovimento() {
  * arquivo grande (1800px) só é pedido quando alguém abre.
  */
 export function MidiaObra({
-  foto,
+  fotos,
   video,
   rotulos,
 }: {
-  foto: Foto
+  /** A primeira é a principal; as outras vêm depois do vídeo (pedido de 11/12/2026). */
+  fotos: Foto[]
   video: Video | null
   rotulos: Rotulos
 }) {
@@ -63,23 +64,39 @@ export function MidiaObra({
   const refAmpliada = useRef<HTMLImageElement>(null)
   const [atual, setAtual] = useState(0)
   const [aberto, setAberto] = useState(false)
+  const [fotoAberta, setFotoAberta] = useState(0)
   const [ampliada, setAmpliada] = useState(false)
   const [origem, setOrigem] = useState({ x: 50, y: 50 })
   const menosMovimento = useMenosMovimento()
 
-  const slides = video ? [rotulos.foto, rotulos.video] : [rotulos.foto]
+  // Ordem dela: foto de frente, o vídeo, depois as outras fotos.
+  type Slide = { tipo: 'foto'; foto: number } | { tipo: 'video' }
+  const itens: Slide[] = [
+    { tipo: 'foto', foto: 0 },
+    ...(video ? [{ tipo: 'video' } as const] : []),
+    ...fotos.slice(1).map((_, i) => ({ tipo: 'foto', foto: i + 1 }) as const),
+  ]
+  const indiceVideo = itens.findIndex((it) => it.tipo === 'video')
+  const slides = itens.map((it) =>
+    it.tipo === 'video'
+      ? rotulos.video
+      : fotos.length > 1
+        ? `${rotulos.foto} ${it.foto + 1}`
+        : rotulos.foto,
+  )
+  const foto = fotos[fotoAberta]
 
   // Qual lado está à vista: acende o indicador e decide se o vídeo toca.
   useEffect(() => {
     const el = trilho.current
-    if (!el || !video) return
+    if (!el || itens.length < 2) return
     const observador = new IntersectionObserver(
       (entradas) => {
         for (const e of entradas) {
           const i = Number((e.target as HTMLElement).dataset.indice)
           if (e.isIntersecting) setAtual(i)
           const v = refVideo.current
-          if (i !== 1 || !v) continue
+          if (i !== indiceVideo || !v) continue
           if (e.isIntersecting && !window.matchMedia(MENOS_MOVIMENTO).matches) {
             v.play().catch(() => {})
           } else {
@@ -91,7 +108,8 @@ export function MidiaObra({
     )
     el.querySelectorAll('[data-indice]').forEach((s) => observador.observe(s))
     return () => observador.disconnect()
-  }, [video])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [video, fotos.length])
 
   // O conteúdo do diálogo só existe aberto (a foto de 1800px não desce à toa),
   // então o showModal espera o React desenhar o que vai dentro.
@@ -125,56 +143,61 @@ export function MidiaObra({
         className="midia__trilho"
         role="region"
         aria-label={rotulos.midia}
-        tabIndex={video ? 0 : -1}
+        tabIndex={itens.length > 1 ? 0 : -1}
       >
-        <figure className="midia__slide" data-indice={0}>
-          <button
-            ref={gatilho}
-            type="button"
-            className="midia__ampliar"
-            onClick={() => setAberto(true)}
-          >
-            <Image
-              src={foto.src}
-              alt={foto.alt}
-              width={foto.largura}
-              height={foto.altura}
-              placeholder="blur"
-              blurDataURL={foto.lqip}
-              priority
-              /* É o LCP da página de obra. No Next 16 `priority` não pede mais
-                 prioridade alta sozinho — só tira o lazy — e a foto descia
-                 atrás do pôster do vídeo ao lado (docs/11 §3). */
-              fetchPriority="high"
-              sizes="(max-width: 767px) 86vw, (max-width: 1024px) 66vw, 32rem"
-            />
-            <span className="midia__selo legenda">
-              <span aria-hidden="true">+ </span>
-              {rotulos.ampliar}
-            </span>
-          </button>
-        </figure>
-
-        {video && (
-          <figure className="midia__slide" data-indice={1}>
-            <video
-              ref={refVideo}
-              muted
-              loop
-              playsInline
-              preload="none"
-              poster={video.poster}
-              controls={menosMovimento}
-              aria-label={rotulos.videoDaObra}
-            >
-              {video.webm && <source src={video.webm} type="video/webm" />}
-              <source src={video.mp4} type="video/mp4" />
-            </video>
-          </figure>
+        {itens.map((it, i) =>
+          it.tipo === 'video' && video ? (
+            <figure key="video" className="midia__slide" data-indice={i}>
+              <video
+                ref={refVideo}
+                muted
+                loop
+                playsInline
+                preload="none"
+                poster={video.poster}
+                controls={menosMovimento}
+                aria-label={rotulos.videoDaObra}
+              >
+                {video.webm && <source src={video.webm} type="video/webm" />}
+                <source src={video.mp4} type="video/mp4" />
+              </video>
+            </figure>
+          ) : it.tipo === 'foto' ? (
+            <figure key={fotos[it.foto].src} className="midia__slide" data-indice={i}>
+              <button
+                ref={it.foto === 0 ? gatilho : undefined}
+                type="button"
+                className="midia__ampliar"
+                onClick={() => {
+                  setFotoAberta(it.foto)
+                  setAberto(true)
+                }}
+              >
+                <Image
+                  src={fotos[it.foto].src}
+                  alt={fotos[it.foto].alt}
+                  width={fotos[it.foto].largura}
+                  height={fotos[it.foto].altura}
+                  placeholder="blur"
+                  blurDataURL={fotos[it.foto].lqip}
+                  /* A primeira é o LCP da página de obra. No Next 16 `priority`
+                     não pede mais prioridade alta sozinho — só tira o lazy — e a
+                     foto descia atrás do pôster do vídeo ao lado (docs/11 §3).
+                     As demais carregam sob demanda, só quando o scroll chega. */
+                  {...(it.foto === 0 ? { priority: true, fetchPriority: 'high' as const } : {})}
+                  sizes="(max-width: 767px) 86vw, (max-width: 1024px) 66vw, 32rem"
+                />
+                <span className="midia__selo legenda">
+                  <span aria-hidden="true">+ </span>
+                  {rotulos.ampliar}
+                </span>
+              </button>
+            </figure>
+          ) : null,
         )}
       </div>
 
-      {video && (
+      {itens.length > 1 && (
         <div className="midia__controles">
           {slides.map((rotulo, i) => (
             <button
@@ -203,6 +226,7 @@ export function MidiaObra({
           // Safari não foca botão no clique, então esse "quem" pode ser o body.
           // Devolver explicitamente é o que garante voltar para a foto.
           gatilho.current?.focus()
+          setFotoAberta(0)
         }}
       >
         {aberto && (
