@@ -176,6 +176,15 @@ export default async function PaginaObra({ params }: Props) {
               {preco ?? t('sobConsulta')}
             </p>
             <Consultar titulo={obra.titulo} idioma={locale} />
+            {fotos.length > 0 && (
+              <a
+                href={`/fotos/${obra.slug}.zip`}
+                download
+                className="legenda text-ink-muted hover:text-ink w-fit underline decoration-[var(--line-forte)] underline-offset-4 transition-colors"
+              >
+                {t('baixarFotos')}
+              </a>
+            )}
           </div>
         </div>
       </div>

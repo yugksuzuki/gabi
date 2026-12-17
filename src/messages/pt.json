@@ -46,6 +46,7 @@
     "fechar": "Fechar",
     "foto": "Foto",
     "video": "Vídeo",
+    "baixarFotos": "Baixar fotos (.zip)",
     "videoDaObra": "Vídeo de {titulo}"
   },
   "portfolio": {

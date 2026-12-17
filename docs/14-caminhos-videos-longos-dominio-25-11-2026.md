@@ -147,3 +147,11 @@ lateral com **foto principal → vídeo → demais fotos**, e o zoom abre a foto
 recebe `fotos[]`). Só a primeira tem prioridade de carga; as outras são lazy. Os `alt` das novas foram
 escritos de observação — **revisar com ela**. Desabrochar segue com a principal de 941px; ela vai
 refotografar. Originais em `ativos/album-<obra>-NN.jpg`; derivados via `pnpm imagens`.
+
+### Botão "Baixar fotos" (17/12/2026)
+
+Prometido a ela em 08/12 ("botão de export") e cobrado em 09/12. Em cada página de obra, abaixo do
+Consultar: link discreto que baixa `/fotos/<obra>.zip` com todas as fotos da peça (principal primeiro,
+1800px, sem a `escala.jpg`, que é recorte da prancha dela). ZIP próprio sem compressão em `src/lib/zip.ts`
+— JPEG já vem comprimido e assim não entra dependência. Pré-gerado no build (`src/app/fotos/[arquivo]`).
+Não leva ficha, texto nem preço: só imagem.

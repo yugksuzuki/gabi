@@ -46,6 +46,7 @@
     "fechar": "Close",
     "foto": "Photo",
     "video": "Video",
+    "baixarFotos": "Download photos (.zip)",
     "videoDaObra": "Video of {titulo}"
   },
   "portfolio": {
